@@ -2,6 +2,7 @@
 <html><head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Applore RFP Tracker</title>
 <style>x-dc{display:none!important}</style>
 <script src="/config.js"></script>
 <script src="/vendor/supabase.js"></script>
@@ -23,7 +24,7 @@
     <img src="/assets/logo.png" alt="Applore" style="height:62px;width:auto;align-self:flex-start;margin-left:-6px">
     <sc-if value="{{ lg.isLogin }}">
     <form sc-camel-on-submit="{{ lg.submit }}" style="display:flex;flex-direction:column;gap:22px;max-width:460px;width:100%">
-      <div><div style="font-size:36px;font-weight:800;letter-spacing:-.03em;line-height:1.1">Sales CRM</div><div style="color:#667085;margin-top:10px;font-size:16px;line-height:1.5">Leads, pipeline, meetings and daily reports for the Applore sales team.</div></div>
+      <div><div style="font-size:36px;font-weight:800;letter-spacing:-.03em;line-height:1.1">RFP Tracker</div><div style="color:#667085;margin-top:10px;font-size:16px;line-height:1.5">Every tender and bid Applore tracks — submitted, open and passed, in one place.</div></div>
       <label style="display:flex;flex-direction:column;gap:8px"><span style="font-size:14px;font-weight:600">Work Email</span><span style="position:relative;display:block"><svg width="20" height="20" sc-camel-view-box="0 0 24 24" fill="none" stroke="#667085" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="position:absolute;left:14px;top:17px"><path d="{{ icMail }}"></path></svg><input type="email" value="{{ lg.email }}" sc-camel-on-change="{{ lg.onEmail }}" placeholder="Enter your Applore email" style="width:100%;height:54px;border:1px solid #DDD9EA;border-radius:14px;padding:0 14px 0 46px;font-size:15px;outline:none;background:#fff" style-focus="border-color:#6C3FEB;box-shadow:0 0 0 4px #EFEAFF"></span></label>
       <label style="display:flex;flex-direction:column;gap:8px"><span style="display:flex;justify-content:space-between;align-items:baseline;font-size:14px;font-weight:600">Password<a href="#" sc-camel-on-click="{{ lg.toForgot }}" style="font-weight:600;font-size:14px">Forgot password?</a></span><span style="position:relative;display:block"><svg width="20" height="20" sc-camel-view-box="0 0 24 24" fill="none" stroke="#667085" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="position:absolute;left:14px;top:17px"><path d="{{ icLock }}"></path></svg><input type="{{ lg.pwType }}" value="{{ lg.pw }}" sc-camel-on-change="{{ lg.onPw }}" placeholder="Enter your password" style="width:100%;height:54px;border:1px solid #DDD9EA;border-radius:14px;padding:0 48px 0 46px;font-size:15px;outline:none;background:#fff" style-focus="border-color:#6C3FEB;box-shadow:0 0 0 4px #EFEAFF"><button type="button" sc-camel-on-click="{{ lg.togglePw }}" title="Show or hide password" style="position:absolute;right:8px;top:9px;width:36px;height:36px;border:none;background:none;cursor:pointer;color:#667085;display:flex;align-items:center;justify-content:center"><svg width="20" height="20" sc-camel-view-box="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="{{ icEye }}"></path></svg></button></span></label>
       <sc-if value="{{ lg.err }}"><div style="color:#DC2626;font-size:13.5px;margin-top:-8px">{{ lg.err }}</div></sc-if>
@@ -40,7 +41,15 @@
     </form>
     </sc-if>
   </div>
-  <div style="flex:1 1 420px;min-height:420px;background:#CBD0F2 url(&quot;/assets/login.jpg&quot;) left top / cover no-repeat"></div>
+  <div style="flex:1 1 420px;min-height:420px;display:flex;flex-direction:column;justify-content:center;gap:20px;padding:56px clamp(28px,5vw,80px);background:linear-gradient(140deg,#5B3CE8,#7C4DFF 45%,#22C3D6)">
+    <div style="color:#fff;font-size:34px;font-weight:800;letter-spacing:-.02em;line-height:1.15">Track. Qualify. Win.</div>
+    <div style="color:#EDE9FF;font-size:16px;line-height:1.55;max-width:440px">One place for every RFP and tender — what came in, what we submitted, what we passed on, and why.</div>
+    <div style="display:flex;flex-direction:column;gap:12px;margin-top:6px">
+      <div style="display:flex;align-items:center;gap:10px;color:#fff;font-size:14px;font-weight:500"><span style="width:8px;height:8px;border-radius:50%;background:#DCFCE7;flex:none"></span>Eligibility at a glance</div>
+      <div style="display:flex;align-items:center;gap:10px;color:#fff;font-size:14px;font-weight:500"><span style="width:8px;height:8px;border-radius:50%;background:#FDE68A;flex:none"></span>Submitted vs open bids</div>
+      <div style="display:flex;align-items:center;gap:10px;color:#fff;font-size:14px;font-weight:500"><span style="width:8px;height:8px;border-radius:50%;background:#A5F3FC;flex:none"></span>Notes and status on every bid</div>
+    </div>
+  </div>
 </div>
 </sc-if>
 
@@ -51,11 +60,11 @@
     <div style="flex:1;display:flex;justify-content:center;padding:0 16px">
       <div style="position:relative;width:min(620px,100%)">
         <svg width="16" height="16" sc-camel-view-box="0 0 24 24" fill="none" stroke="#667085" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="position:absolute;left:14px;top:12px"><path d="{{ icSearch }}"></path></svg>
-        <input value="{{ search.q }}" sc-camel-on-change="{{ search.onQ }}" sc-camel-on-focus="{{ search.onFocus }}" placeholder="Search leads, companies, contacts..." style="width:100%;height:40px;border:1px solid #E5E2EF;border-radius:11px;padding:0 54px 0 40px;font-size:13.5px;background:#fff;outline:none" style-focus="border-color:#6C3FEB;box-shadow:0 0 0 3px #EFEAFF">
+        <input value="{{ search.q }}" sc-camel-on-change="{{ search.onQ }}" sc-camel-on-focus="{{ search.onFocus }}" placeholder="Search RFPs — title, buyer, bid ID…" style="width:100%;height:40px;border:1px solid #E5E2EF;border-radius:11px;padding:0 54px 0 40px;font-size:13.5px;background:#fff;outline:none" style-focus="border-color:#6C3FEB;box-shadow:0 0 0 3px #EFEAFF">
         <span style="position:absolute;right:10px;top:9px;font-size:11px;color:#667085;background:#F1F0F7;border-radius:6px;padding:2px 7px">⌘K</span>
         <sc-if value="{{ search.show }}"><div style="position:absolute;top:46px;left:0;right:0;background:#fff;border:1px solid #ECE9F4;border-radius:12px;box-shadow:0 14px 36px rgba(40,20,100,.14);padding:6px;display:flex;flex-direction:column">
           <sc-for list="{{ search.res }}" as="r" hint-placeholder-count="0"><button sc-camel-on-click="{{ r.open }}" style="text-align:left;border:none;background:#fff;padding:8px 10px;border-radius:8px;cursor:pointer" style-hover="background:#F5F2FF"><div style="font-weight:600">{{ r.company }}</div><div style="font-size:12px;color:#667085">{{ r.sub }}</div></button></sc-for>
-          <sc-if value="{{ search.none }}"><div style="padding:10px;color:#667085">No matching leads</div></sc-if>
+          <sc-if value="{{ search.none }}"><div style="padding:10px;color:#667085">No matching RFPs</div></sc-if>
         </div></sc-if>
       </div>
     </div>
@@ -98,7 +107,7 @@
       <div style="flex:1"></div>
       <div style="display:flex;align-items:center;gap:12px;height:48px;padding:0 13px;border:1px solid #ECE9F4;border-radius:12px;background:#fff;color:#344054;white-space:nowrap;text-align:left;overflow:hidden;flex:none">
         <img src="/assets/mark.png" alt="" style="height:24px;width:auto;flex:none">
-        <span style="display:{{ lblD }};flex:1;line-height:1.2"><span style="display:block;font-weight:700;font-size:13px">Sales CRM</span><span style="display:block;font-size:11.5px;color:#667085">Applore Technologies</span></span>
+        <span style="display:{{ lblD }};flex:1;line-height:1.2"><span style="display:block;font-weight:700;font-size:13px">RFP Tracker</span><span style="display:block;font-size:11.5px;color:#667085">Applore Technologies</span></span>
         
       </div>
     </aside>
@@ -357,6 +366,106 @@
           </div>
         </div>
         </sc-if></sc-if>
+
+        <sc-if value="{{ v.bids }}">
+        <div style="display:flex;flex-direction:column;gap:16px">
+          <div><div style="font-size:30px;font-weight:800;letter-spacing:-.025em;line-height:1.15">All Bids</div><div style="color:#475467;margin-top:3px;font-size:14.5px">Every RFP and tender Applore has tracked — eligibility, status and notes in one place.</div></div>
+          <div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px">
+            <sc-for list="{{ bd.tiles }}" as="t" hint-placeholder-count="4"><div style="background:#fff;border:1px solid #ECE9F4;border-left:3px solid {{ t.color }};border-radius:14px;padding:16px 18px;box-shadow:0 1px 2px rgba(40,20,100,.04)"><div style="font-size:12.5px;color:#667085;font-weight:600">{{ t.label }}</div><div style="font-size:28px;font-weight:800;letter-spacing:-.02em;margin-top:4px;color:{{ t.color }}">{{ t.value }}</div></div></sc-for>
+          </div>
+          <div style="background:#fff;border:1px solid #ECE9F4;border-radius:14px;box-shadow:0 1px 2px rgba(40,20,100,.04)">
+            <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:14px 16px;border-bottom:1px solid #F1EFF7">
+              <div style="position:relative;flex:1 1 240px;max-width:360px"><svg width="15" height="15" sc-camel-view-box="0 0 24 24" fill="none" stroke="#98A2B3" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="position:absolute;left:11px;top:10px"><path d="{{ icSearch }}"></path></svg><input value="{{ bd.q }}" sc-camel-on-change="{{ bd.onQ }}" placeholder="Search title, buyer, bid ID, vertical" style="width:100%;height:35px;border:1px solid #E5E2EF;border-radius:9px;padding:0 10px 0 33px;font-size:13px;outline:none" style-focus="border-color:#6C3FEB;box-shadow:0 0 0 3px #EFEAFF"></div>
+              <sc-raw-select value="{{ bd.status }}" sc-camel-on-change="{{ bd.onStatus }}" style="height:35px;border:1px solid #E5E2EF;border-radius:9px;padding:0 8px;font-size:12.5px;background:#fff"><sc-for list="{{ bd.statusOpts }}" as="o"><option value="{{ o.v }}">{{ o.l }}</option></sc-for></sc-raw-select>
+              <sc-raw-select value="{{ bd.elig }}" sc-camel-on-change="{{ bd.onElig }}" style="height:35px;border:1px solid #E5E2EF;border-radius:9px;padding:0 8px;font-size:12.5px;background:#fff"><sc-for list="{{ bd.eligOpts }}" as="o"><option value="{{ o.v }}">{{ o.l }}</option></sc-for></sc-raw-select>
+              <sc-if value="{{ bd.dirty }}"><button sc-camel-on-click="{{ bd.clear }}" style="height:35px;padding:0 8px;border:none;background:none;color:#6C3FEB;cursor:pointer;font-size:12.5px;font-weight:600">Clear</button></sc-if>
+              <div style="flex:1"></div>
+              <div style="color:#667085;font-size:12.5px">{{ bd.count }}</div>
+            </div>
+            <div style="overflow:auto">
+              <div style="min-width:1040px">
+                <div style="display:grid;grid-template-columns:2.4fr 1.4fr 1fr 0.9fr 1fr 1fr;gap:12px;align-items:center;padding:10px 16px;background:#FAF9FD;border-bottom:1px solid #F1EFF7;font-size:12px;font-weight:600;color:#667085"><div>RFP / Tender</div><div>Portal / Ref</div><div>Value</div><div>Due</div><div>Eligibility</div><div>Status</div></div>
+                <sc-for list="{{ bd.rows }}" as="r" hint-placeholder-count="6">
+                  <div sc-camel-on-click="{{ r.open }}" style="display:grid;grid-template-columns:2.4fr 1.4fr 1fr 0.9fr 1fr 1fr;gap:12px;align-items:center;padding:12px 16px;border-bottom:1px solid #F4F2FA;cursor:pointer" style-hover="background:#FAF8FF">
+                    <div style="min-width:0"><div style="font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ r.title }}</div><div style="font-size:11.5px;color:#98A2B3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ r.buyer }}</div></div>
+                    <div style="font-size:12.5px;color:#475467;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ r.portal }}</div>
+                    <div style="font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ r.value }}</div>
+                    <div style="font-size:12.5px;color:#475467;white-space:nowrap">{{ r.due }}</div>
+                    <div><span style="display:inline-block;padding:3px 10px;border-radius:999px;background:{{ r.elBg }};color:{{ r.elFg }};font-size:11.5px;font-weight:600;white-space:nowrap">{{ r.elLabel }}</span></div>
+                    <div><span style="display:inline-block;padding:3px 10px;border-radius:999px;background:{{ r.stBg }};color:{{ r.stFg }};font-size:11.5px;font-weight:600;white-space:nowrap">{{ r.stLabel }}</span></div>
+                  </div>
+                </sc-for>
+                <sc-if value="{{ bd.empty }}"><div style="padding:48px;text-align:center;color:#667085">No bids match these filters yet.</div></sc-if>
+              </div>
+            </div>
+          </div>
+        </div>
+        </sc-if>
+
+        <sc-if value="{{ v.submitted }}">
+        <div style="display:flex;flex-direction:column;gap:16px">
+          <div><div style="font-size:30px;font-weight:800;letter-spacing:-.025em;line-height:1.15">Submitted bids</div><div style="color:#475467;margin-top:3px;font-size:14.5px">Bids Applore has submitted — and how they landed.</div></div>
+          <div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px">
+            <sc-for list="{{ su.tiles }}" as="t" hint-placeholder-count="4"><div style="background:#fff;border:1px solid #ECE9F4;border-left:3px solid {{ t.color }};border-radius:14px;padding:16px 18px;box-shadow:0 1px 2px rgba(40,20,100,.04)"><div style="font-size:12.5px;color:#667085;font-weight:600">{{ t.label }}</div><div style="font-size:28px;font-weight:800;letter-spacing:-.02em;margin-top:4px;color:{{ t.color }}">{{ t.value }}</div></div></sc-for>
+          </div>
+          <div style="background:#fff;border:1px solid #ECE9F4;border-radius:14px;box-shadow:0 1px 2px rgba(40,20,100,.04)">
+            <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:14px 16px;border-bottom:1px solid #F1EFF7">
+              <div style="position:relative;flex:1 1 240px;max-width:360px"><svg width="15" height="15" sc-camel-view-box="0 0 24 24" fill="none" stroke="#98A2B3" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="position:absolute;left:11px;top:10px"><path d="{{ icSearch }}"></path></svg><input value="{{ su.q }}" sc-camel-on-change="{{ su.onQ }}" placeholder="Search title or buyer" style="width:100%;height:35px;border:1px solid #E5E2EF;border-radius:9px;padding:0 10px 0 33px;font-size:13px;outline:none" style-focus="border-color:#6C3FEB;box-shadow:0 0 0 3px #EFEAFF"></div>
+              <div style="flex:1"></div><div style="color:#667085;font-size:12.5px">{{ su.count }}</div>
+            </div>
+            <div style="overflow:auto"><div style="min-width:820px">
+              <div style="display:grid;grid-template-columns:2.6fr 1.1fr 1fr 1fr;gap:12px;align-items:center;padding:10px 16px;background:#FAF9FD;border-bottom:1px solid #F1EFF7;font-size:12px;font-weight:600;color:#667085"><div>RFP / Tender</div><div>Value</div><div>Submitted</div><div>Status</div></div>
+              <sc-for list="{{ su.rows }}" as="r" hint-placeholder-count="5">
+                <div sc-camel-on-click="{{ r.open }}" style="display:grid;grid-template-columns:2.6fr 1.1fr 1fr 1fr;gap:12px;align-items:center;padding:12px 16px;border-bottom:1px solid #F4F2FA;cursor:pointer" style-hover="background:#FAF8FF">
+                  <div style="min-width:0"><div style="font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ r.title }}</div><div style="font-size:11.5px;color:#98A2B3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ r.buyer }}</div></div>
+                  <div style="font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ r.value }}</div>
+                  <div style="font-size:12.5px;color:#475467;white-space:nowrap">{{ r.when }}</div>
+                  <div><span style="display:inline-block;padding:3px 10px;border-radius:999px;background:{{ r.stBg }};color:{{ r.stFg }};font-size:11.5px;font-weight:600;white-space:nowrap">{{ r.stLabel }}</span></div>
+                </div>
+              </sc-for>
+              <sc-if value="{{ su.empty }}"><div style="padding:48px;text-align:center;color:#667085">Nothing submitted yet.</div></sc-if>
+            </div></div>
+          </div>
+        </div>
+        </sc-if>
+
+        <sc-if value="{{ v.bid }}">
+        <sc-if value="{{ bx }}">
+        <div style="display:flex;flex-direction:column;gap:16px">
+          <button sc-camel-on-click="{{ bx.back }}" style="align-self:flex-start;border:none;background:none;color:#667085;cursor:pointer;font-size:13px;display:inline-flex;align-items:center;gap:4px;padding:0" style-hover="color:#5A2FD4"><svg width="14" height="14" sc-camel-view-box="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="{{ icBack }}"></path></svg>All bids</button>
+          <div style="min-width:0"><div style="font-size:24px;font-weight:800;letter-spacing:-.02em;line-height:1.25">{{ bx.title }}</div>
+            <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:8px">
+              <span style="display:inline-block;padding:4px 12px;border-radius:999px;background:{{ bx.elBg }};color:{{ bx.elFg }};font-size:12.5px;font-weight:600">{{ bx.elLabel }}</span>
+              <span style="display:inline-block;padding:4px 12px;border-radius:999px;background:{{ bx.stBg }};color:{{ bx.stFg }};font-size:12.5px;font-weight:600">{{ bx.stLabel }}</span>
+            </div>
+          </div>
+          <sc-if value="{{ bx.hasReason }}"><div style="background:#FFF7ED;border:1px solid #FED7AA;border-radius:12px;padding:12px 16px;color:#9A3412;font-size:13.5px;line-height:1.5">Eligibility note — {{ bx.reason }}</div></sc-if>
+          <div style="display:flex;gap:16px;flex-wrap:wrap;align-items:flex-start">
+            <div style="flex:1 1 440px;min-width:0;display:flex;flex-direction:column;gap:16px">
+              <sc-if value="{{ bx.hasScope }}"><div style="background:#fff;border:1px solid #ECE9F4;border-radius:14px;padding:18px 20px"><div style="font-weight:700;font-size:15px;margin-bottom:8px">Scope</div><div style="color:#344054;line-height:1.55;font-size:13.5px">{{ bx.scope }}</div></div></sc-if>
+              <div style="background:#fff;border:1px solid #ECE9F4;border-radius:14px;padding:18px 20px">
+                <div style="font-weight:700;font-size:15px;margin-bottom:6px">Details</div>
+                <sc-for list="{{ bx.facts }}" as="r"><div style="display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-top:1px solid #F4F2FA;font-size:13px"><span style="color:#667085">{{ r.k }}</span><span style="text-align:right;font-weight:500;word-break:break-word">{{ r.v }}</span></div></sc-for>
+                <sc-if value="{{ bx.hasLink }}"><a href="{{ bx.link }}" target="_blank" style="display:inline-flex;align-items:center;gap:6px;margin-top:12px;font-size:13px;font-weight:600"><svg width="15" height="15" sc-camel-view-box="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="{{ icLink }}"></path></svg>Open on portal</a></sc-if>
+              </div>
+            </div>
+            <div style="flex:1 1 320px;max-width:420px;min-width:280px;display:flex;flex-direction:column;gap:16px">
+              <div style="background:#fff;border:1px solid #ECE9F4;border-radius:14px;padding:18px 20px;display:flex;flex-direction:column;gap:14px">
+                <div style="font-weight:700;font-size:15px">Update</div>
+                <label style="display:flex;flex-direction:column;gap:5px"><span style="font-size:12px;font-weight:600;color:#475467">Status</span><sc-raw-select value="{{ bx.statusVal }}" sc-camel-on-change="{{ bx.onStatus }}" style="height:38px;border:1px solid #E5E2EF;border-radius:10px;padding:0 8px;font-size:13.5px;background:#fff;width:100%"><sc-for list="{{ bx.statusOpts }}" as="o"><option value="{{ o.v }}">{{ o.l }}</option></sc-for></sc-raw-select></label>
+                <label style="display:flex;flex-direction:column;gap:5px"><span style="font-size:12px;font-weight:600;color:#475467">Eligibility</span><sc-raw-select value="{{ bx.eligVal }}" sc-camel-on-change="{{ bx.onElig }}" style="height:38px;border:1px solid #E5E2EF;border-radius:10px;padding:0 8px;font-size:13.5px;background:#fff;width:100%"><sc-for list="{{ bx.eligOpts }}" as="o"><option value="{{ o.v }}">{{ o.l }}</option></sc-for></sc-raw-select></label>
+              </div>
+              <div style="background:#fff;border:1px solid #ECE9F4;border-radius:14px;padding:18px 20px">
+                <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px"><div style="font-weight:700;font-size:15px">Notes</div><sc-if value="{{ bx.noteDirty }}"><span style="font-size:11.5px;color:#B45309;font-weight:600">Unsaved</span></sc-if></div>
+                <textarea rows="6" value="{{ bx.note }}" sc-camel-on-change="{{ bx.onNote }}" placeholder="Add internal notes about this bid — decisions, owners, next steps…" style="border:1px solid #E5E2EF;border-radius:10px;padding:9px 11px;font-size:13.5px;outline:none;resize:vertical;width:100%" style-focus="border-color:#6C3FEB;box-shadow:0 0 0 3px #EFEAFF"></textarea>
+                <button sc-camel-on-click="{{ bx.saveNote }}" style="margin-top:10px;height:36px;padding:0 16px;border:none;border-radius:9px;background:#6C3FEB;color:#fff;font-size:13px;font-weight:600;cursor:pointer" style-hover="background:#5A2FD4">Save note</button>
+              </div>
+            </div>
+          </div>
+        </div>
+        </sc-if>
+        <sc-if value="{{ bxMissing }}"><div style="padding:48px;text-align:center;color:#667085">This bid could not be found. <button sc-camel-on-click="{{ bxBack }}" style="border:none;background:none;color:#6C3FEB;cursor:pointer;font-weight:600">Back to all bids</button></div></sc-if>
+        </sc-if>
 
         <sc-if value="{{ v.pipeline }}">
         <div style="display:flex;flex-direction:column;gap:16px">
@@ -758,7 +867,8 @@ class Component extends DCLogic {
     mon:['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],
     monL:['January','February','March','April','May','June','July','August','September','October','November','December'],
     pal:['#7C4DFF','#A78BFA','#6AA9FF','#22C3D6','#A5A3B8','#D8D6E4'],
-    nav:[['dashboard','Dashboard','as'],['leads','Leads','asl'],['pipeline','Pipeline','al'],['reports','Daily Reports','asl'],['business','Business','a'],['team','Team','a'],['settings','Settings','a']],
+    nav:[['bids','All Bids','asl'],['submitted','Submitted','asl']],
+    rfpStatuses:['Discovered','Submitted','Not Bid','Won','Lost','On Hold'],
     bizGoal:12600000, bizLabel:'Nov 2026 – Mar 2027',
     bizMonths:['2026-04','2026-05','2026-06','2026-07','2026-08','2026-09','2026-10','2026-11','2026-12','2027-01','2027-02','2027-03'],
     bizTargetMonths:['2026-11','2026-12','2027-01','2027-02','2027-03']
@@ -793,7 +903,9 @@ class Component extends DCLogic {
     mail:'M4 4h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z M22 6l-10 7L2 6',
     link:'M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71 M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71',
     chat:'M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z',
-    dots:'M12 12h.01 M19 12h.01 M5 12h.01', note:'M12 20h9 M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z', clock:'M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20z M12 6v6l4 2'
+    dots:'M12 12h.01 M19 12h.01 M5 12h.01', note:'M12 20h9 M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z', clock:'M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20z M12 6v6l4 2',
+    bids:'M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z M14 2v6h6 M16 13H8 M16 17H8 M10 9H8',
+    submitted:'M22 11.08V12a10 10 0 1 1-5.93-9.14 M22 4L12 14.01l-3-3'
   };
   mainRef = React.createRef();
   aiRef = React.createRef();
@@ -814,7 +926,7 @@ class Component extends DCLogic {
     {key:'updates',label:'Notes (optional)',type:'note'}
   ]; }
   reportFields(data){ data=data||this.state.data||{}; const f=data.reportFields; return (Array.isArray(f)&&f.length)?f:this.defReportFields(); }
-  emptyData(){ return {members:[],leads:[],acts:[],fus:[],meetings:[],reports:[],notifs:[],sources:[],reportFields:this.defReportFields()}; }
+  emptyData(){ return {members:[],leads:[],acts:[],fus:[],meetings:[],reports:[],notifs:[],sources:[],rfps:[],reportFields:this.defReportFields()}; }
   cfg(){ return window.__CRM_CONFIG||{}; }
   async _supabaseReady(){ for(let i=0;i<200;i++){ if(window.supabase&&window.supabase.createClient) return; await new Promise(r=>setTimeout(r,50)); } throw new Error('supabase-js not loaded'); }
   _urlB64ToUint8(b){ const pad='='.repeat((4-b.length%4)%4),s=(b+pad).replace(/-/g,'+').replace(/_/g,'/'),raw=atob(s),out=new Uint8Array(raw.length); for(let i=0;i<raw.length;i++) out[i]=raw.charCodeAt(i); return out; }
@@ -833,7 +945,7 @@ class Component extends DCLogic {
 
   async loadData(){
     const sb=this.sb, col=r=>((r&&r.data)||[]).map(x=>x.data);
-    const [mem,src,lds,act,fu,mt,rp,nf,cfg]=await Promise.all([
+    const [mem,src,lds,act,fu,mt,rp,nf,rfsq,cfg]=await Promise.all([
       sb.from('members').select('data'),
       sb.from('sources').select('name,ord').order('ord'),
       sb.from('leads').select('data'),
@@ -842,13 +954,14 @@ class Component extends DCLogic {
       sb.from('meetings').select('data'),
       sb.from('reports').select('data'),
       sb.from('notifs').select('data'),
+      sb.from('rfps').select('data'),
       sb.from('configs').select('id,data')
     ]);
-    const err=[mem,src,lds,act,fu,mt,rp,nf].find(r=>r&&r.error);
+    const err=[mem,src,lds,act,fu,mt,rp,nf,rfsq].find(r=>r&&r.error);
     if(err) throw err.error;
     const members=col(mem).sort((a,b)=>(parseInt(String(a.id).slice(1),10)||0)-(parseInt(String(b.id).slice(1),10)||0));
     const crow=((cfg&&cfg.data)||[]).find(x=>x.id==='report'), rfl=crow&&crow.data&&Array.isArray(crow.data.fields)&&crow.data.fields.length?crow.data.fields:this.defReportFields();
-    return {members,leads:col(lds),acts:col(act),fus:col(fu),meetings:col(mt),reports:col(rp),notifs:col(nf),sources:((src&&src.data)||[]).map(x=>x.name),reportFields:rfl};
+    return {members,leads:col(lds),acts:col(act),fus:col(fu),meetings:col(mt),reports:col(rp),notifs:col(nf),rfps:col(rfsq),sources:((src&&src.data)||[]).map(x=>x.name),reportFields:rfl};
   }
 
   async _afterAuth(user,isLogin){
@@ -926,7 +1039,8 @@ class Component extends DCLogic {
     fus:{t:'fus',onc:'id',row:f=>({id:f.id,lead_id:f.leadId,owner:f.owner,data:f})},
     meetings:{t:'meetings',onc:'id',row:x=>({id:x.id,lead_id:x.leadId,owner:x.owner,data:x})},
     reports:{t:'reports',onc:'id',row:r=>({id:r.id,uid:r.uid,date:r.date,data:r})},
-    notifs:{t:'notifs',onc:'id',row:n=>({id:n.id,to_uid:n.to,read:!!n.read,data:n})}
+    notifs:{t:'notifs',onc:'id',row:n=>({id:n.id,to_uid:n.to,read:!!n.read,data:n})},
+    rfps:{t:'rfps',onc:'id',row:r=>({id:r.id,status:r.status||null,submitted:!!r.submitted,data:r,updated_at:new Date().toISOString()})}
   }; }
   _sync(before,after){ if(!this.sb) return; this._q=this._q||[]; this._q.push([before,after]); if(this._draining) return; this._draining=true; setTimeout(()=>this._drain(),0); }
   async _drain(){
@@ -1082,7 +1196,7 @@ class Component extends DCLogic {
   /* ---------- helpers ---------- */
   me(){ return this.state.data.members.find(m=>m.id===this.state.uid); }
   kind(m){ m=m||this.me(); return !m?'':m.role==='admin'?'a':m.team==='Lead Generation'?'l':'s'; }
-  homeView(m){ return this.kind(m)==='l'?'reports':'dashboard'; }
+  homeView(m){ return 'bids'; }
   isAdmin(){ const m=this.me(); return !!m&&m.role==='admin'; }
   isAkshat(){ const m=this.me(); return !!m&&/akshat/i.test((m.email||'')+' '+(m.name||'')); }
   mem(id){ return this.state.data.members.find(m=>m.id===id)||{id:'',name:'Former member',team:'',role:'rep'}; }
@@ -1197,7 +1311,7 @@ class Component extends DCLogic {
 
   /* ---------- shell ---------- */
   vShell(){ const s=this.state,K=this.K,m=this.me(),T=this.today(),v={};
-    ['login','app','insights','dashboard','leads','lead','pipeline','business','ai','activities','reports','meetings','team','analytics','settings'].forEach(k=>v[k]=false);
+    ['login','app','insights','dashboard','leads','lead','pipeline','business','ai','activities','reports','meetings','team','analytics','settings','bids','submitted','bid'].forEach(k=>v[k]=false);
     const o={v,stop:e=>e.stopPropagation(),icSearch:this.ic.search,icBell:this.ic.bell,icChevD:this.ic.chevD,icOut:this.ic.out,icPanel:this.ic.panel,icPlus:this.ic.plus,icX:this.ic.x,icCal:this.ic.meetings,icArrowR:this.ic.arrowR,icCheck:this.ic.check,icBack:this.ic.chevL,icChevR:this.ic.chevR,icClock:this.ic.clock,icFile:this.ic.file,icTrash:this.ic.trash,icAi:this.ic.ai,mainRef:this.mainRef,aiRef:this.aiRef};
     if(!m){ v.login=true; o.icMail=this.ic.mail; o.icLock='M5 11h14a1 1 0 0 1 1 1v8a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-8a1 1 0 0 1 1-1z M8 11V8a4 4 0 0 1 8 0v3'; o.icEye=s.showPw?'M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z':'M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 10 8 10 8a13.16 13.16 0 0 1-1.67 2.68 M6.61 6.61A13.5 13.5 0 0 0 2 12s3 8 10 8a9.74 9.74 0 0 0 5.39-1.61 M2 2l20 20 M14.12 14.12a3 3 0 1 1-4.24-4.24';
     o.lg={pwType:s.showPw?'text':'password',togglePw:()=>this.setState({showPw:!s.showPw}),email:s.email,pw:s.pw,err:s.loginErr,isLogin:s.loginMode==='login',forgot:s.loginMode==='forgot',sent:s.sent,onEmail:e=>this.setState({email:e.target.value,loginErr:''}),onPw:e=>this.setState({pw:e.target.value}),submit:e=>{e.preventDefault();this.login();},toForgot:e=>{e.preventDefault();this.setState({loginMode:'forgot',sent:false});},toLogin:e=>{e.preventDefault();this.setState({loginMode:'login'});},sendReset:e=>{e.preventDefault();this.setState({sent:true});}};
@@ -1205,7 +1319,7 @@ class Component extends DCLogic {
     v.app=true; v[s.view]=true; v.dashRail=s.view==='dashboard'&&m.role==='admin'; v.reportsAdmin=s.view==='reports'&&m.role==='admin'; v.reportsRep=s.view==='reports'&&m.role!=='admin'; v.insights=s.view==='dashboard'||s.view==='analytics'||v.reportsAdmin;
     const kd=this.kind(m),admin=m.role==='admin', rd=this.lastWd(T), od=s.data.fus.filter(f=>(admin||f.owner===m.id)&&f.status==='Pending'&&f.date<T).length;
     const need=m.role!=='admin'&&this.isWd(T)&&!s.data.reports.some(x=>x.uid===m.id&&x.date===rd);
-    const titles={dashboard:'Dashboard',leads:'Leads',lead:'Lead',pipeline:'Pipeline',activities:'Activities',reports:'Daily Reports',meetings:'Meetings',business:'Business',ai:'DATO',team:'Team',analytics:'Analytics',settings:'Settings'};
+    const titles={dashboard:'Dashboard',leads:'Leads',lead:'Lead',pipeline:'Pipeline',activities:'Activities',reports:'Daily Reports',meetings:'Meetings',business:'Business',ai:'DATO',team:'Team',analytics:'Analytics',settings:'Settings',bids:'All Bids',submitted:'Submitted',bid:'Bid detail'};
     o.title=titles[s.view];
     o.sideW=s.collapsed?0:244; o.lblD='block'; o.sidePad=s.collapsed?'0':'8px 14px 14px'; o.sideBtnBg=s.collapsed?'#EFEAFF':'transparent'; o.toggleSide=()=>this.setState({collapsed:!s.collapsed});
     o.canBack=!!(s.hist&&s.hist.length); o.goBack=()=>this.back();
@@ -1218,13 +1332,43 @@ class Component extends DCLogic {
     o.bell=s.bell; o.menu=s.menu; o.toggleBell=()=>this.setState({bell:!s.bell,menu:false}); o.toggleMenu=()=>this.setState({menu:!s.menu,bell:false});
     o.canSwitch=admin; o.users=s.data.members.filter(x=>x.active).map(u=>({name:u.name,team:u.role==='admin'?'Admin · '+u.team:u.team,ini:this.ini(u.name),bg:u.id===m.id?'#F5F2FF':'#fff',go:()=>{this.signIn(u.id);}}));
     o.signOut=()=>this.signOut();
-    const sq=s.sq.trim().toLowerCase(); const res=sq?this.scope().filter(l=>(l.company+l.contact+l.id).toLowerCase().includes(sq)).slice(0,6).map(l=>({company:l.company,sub:l.id+' · '+l.contact,open:()=>{this.setState({sq:'',sOpen:false});this.go('lead',l.id);}})):[];
+    const sq=s.sq.trim().toLowerCase(); const res=sq?(s.data.rfps||[]).filter(r=>((r.title||'')+(r.buyer||'')+(r.reference||'')+(r.portal||'')).toLowerCase().includes(sq)).slice(0,6).map(r=>({company:r.title||'(untitled bid)',sub:(r.buyer||'')+(r.reference?(' · '+r.reference):''),open:()=>{this.setState({sq:'',sOpen:false});this.go('bid',r.id);}})):[];
     o.search={q:s.sq,onQ:e=>this.setState({sq:e.target.value,sOpen:true}),onFocus:()=>this.setState({sOpen:true}),res,show:s.sOpen&&!!sq,none:s.sOpen&&!!sq&&!res.length};
     o.anyOpen=s.bell||s.menu||s.colsOpen||(s.sOpen&&!!sq); o.closeAll=()=>this.setState({bell:false,menu:false,colsOpen:false,sOpen:false});
     o.addLead=()=>this.openModal('lead');
     o.showDato=admin; if(admin) o.ai=this.datoVals();
     return o; }
 
+  /* ---------- RFP / bids tracker ---------- */
+  _elig(e){ if(e===true) return {label:'Eligible',bg:'#DCFCE7',fg:'#166534'}; if(e===false) return {label:'Not eligible',bg:'#FEE2E2',fg:'#991B1B'}; return {label:'To review',bg:'#F1F0F7',fg:'#475467'}; }
+  _rfpBadge(st){ const m={Submitted:['#EFEAFF','#5A2FD4'],Won:['#DCFCE7','#166534'],Lost:['#FEE2E2','#991B1B'],'Not Bid':['#F1F0F7','#475467'],'On Hold':['#FEF3C7','#92400E'],Discovered:['#E0F2FE','#075985'],Open:['#E0F2FE','#075985']},c=m[st]||['#F1F0F7','#475467']; return {bg:c[0],fg:c[1]}; }
+  _fmtDate(v){ if(!v) return ''; const s=String(v),m=s.match(/^(\d{4})-(\d{2})-(\d{2})/); if(m){ const mo=this.K.mon[parseInt(m[2],10)-1]||m[2]; return parseInt(m[3],10)+' '+mo+' '+m[1]; } return s; }
+  _rfpSortKey(r){ const t=Date.parse(r.updated_at||r.date||r.due_date||''); return isNaN(t)?0:t; }
+  _rfpRow(r){ const el=this._elig(r.eligible),st=this._rfpBadge(r.status),pr=(r.portal||'')+(r.reference?(' · '+r.reference):'');
+    return {open:()=>this.go('bid',r.id),title:r.title||'(untitled bid)',buyer:r.buyer||'—',portal:pr||'—',value:r.value||'—',due:this._fmtDate(r.due_date)||'—',elBg:el.bg,elFg:el.fg,elLabel:el.label,stBg:st.bg,stFg:st.fg,stLabel:r.status||'—'}; }
+  _setRfp(id,patch){ this.mut(d=>{ d.rfps=(d.rfps||[]).map(x=>x.id===id?Object.assign({},x,patch,{updated_at:new Date().toISOString()}):x); }); }
+  vBids(){ const s=this.state,all=(s.data.rfps||[]),q=(s.bq||'').trim().toLowerCase(),fst=s.bStatus||'',fel=s.bElig||'';
+    let L=all.filter(r=>{ if(q){ const h=((r.title||'')+' '+(r.buyer||'')+' '+(r.reference||'')+' '+(r.portal||'')+' '+(r.vertical||'')).toLowerCase(); if(h.indexOf(q)<0) return false; } if(fst&&(r.status||'')!==fst) return false; if(fel==='yes'&&r.eligible!==true) return false; if(fel==='no'&&r.eligible!==false) return false; if(fel==='review'&&(r.eligible===true||r.eligible===false)) return false; return true; });
+    L=L.slice().sort((a,b)=>this._rfpSortKey(b)-this._rfpSortKey(a));
+    const sub=all.filter(r=>r.submitted||r.status==='Submitted').length;
+    const tiles=[{label:'Total bids',value:String(all.length),color:'#5A2FD4'},{label:'Submitted',value:String(sub),color:'#16A34A'},{label:'Not eligible',value:String(all.filter(r=>r.eligible===false).length),color:'#DC2626'},{label:'Won',value:String(all.filter(r=>r.status==='Won').length),color:'#15803D'}];
+    const statusOpts=[{v:'',l:'All statuses'}].concat(this.K.rfpStatuses.map(x=>({v:x,l:x}))),eligOpts=[{v:'',l:'All eligibility'},{v:'yes',l:'Eligible'},{v:'no',l:'Not eligible'},{v:'review',l:'To review'}];
+    return {bd:{tiles,q:s.bq||'',onQ:e=>this.setState({bq:e.target.value}),status:fst,onStatus:e=>this.setState({bStatus:e.target.value}),statusOpts,elig:fel,onElig:e=>this.setState({bElig:e.target.value}),eligOpts,rows:L.map(r=>this._rfpRow(r)),empty:!L.length,count:L.length+' of '+all.length,dirty:!!(q||fst||fel),clear:()=>this.setState({bq:'',bStatus:'',bElig:''})}}; }
+  vSub(){ const s=this.state,all=(s.data.rfps||[]),q=(s.subq||'').trim().toLowerCase(); let L=all.filter(r=>r.submitted||r.status==='Submitted'); if(q) L=L.filter(r=>((r.title||'')+' '+(r.buyer||'')).toLowerCase().indexOf(q)>-1);
+    L=L.slice().sort((a,b)=>((Date.parse(b.submitted_date||b.date||'')||0)-(Date.parse(a.submitted_date||a.date||'')||0)));
+    const total=all.filter(r=>r.submitted||r.status==='Submitted').length,won=all.filter(r=>r.status==='Won').length,lost=all.filter(r=>r.status==='Lost').length,pend=all.filter(r=>(r.submitted||r.status==='Submitted')&&r.status!=='Won'&&r.status!=='Lost').length;
+    const tiles=[{label:'Submitted',value:String(total),color:'#5A2FD4'},{label:'Awaiting result',value:String(pend),color:'#92400E'},{label:'Won',value:String(won),color:'#15803D'},{label:'Lost',value:String(lost),color:'#DC2626'}];
+    return {su:{tiles,q:s.subq||'',onQ:e=>this.setState({subq:e.target.value}),rows:L.map(r=>{ const st=this._rfpBadge(r.status); return {open:()=>this.go('bid',r.id),title:r.title||'(untitled bid)',buyer:r.buyer||'—',value:r.value||'—',when:this._fmtDate(r.submitted_date||r.date)||'—',stBg:st.bg,stFg:st.fg,stLabel:r.status||'Submitted'}; }),empty:!L.length,count:L.length+' submitted'}}; }
+  vBid(){ const s=this.state,r=(s.data.rfps||[]).find(x=>x.id===s.leadId),back=()=>this.go('bids'); if(!r) return {bx:null,bxMissing:true,bxBack:back};
+    const el=this._elig(r.eligible),st=this._rfpBadge(r.status);
+    const facts=[['Buyer / authority',r.buyer||''],['Portal',r.portal||''],['Reference / Bid ID',r.reference||''],['Vertical',r.vertical||''],['Estimated value',r.value||''],['EMD',r.emd||''],['Published / received',this._fmtDate(r.date)],['Due date',this._fmtDate(r.due_date)],['Submitted on',this._fmtDate(r.submitted_date)]].filter(x=>x[1]).map(x=>({k:x[0],v:x[1]}));
+    const draft=(s.bxNote!==undefined&&s.bxNoteId===r.id)?s.bxNote:(r.notes||'');
+    const eligVal=r.eligible===true?'yes':r.eligible===false?'no':'review';
+    return {bxMissing:false,bxBack:back,bx:{back,title:r.title||'(untitled bid)',scope:r.scope||r.what||'',hasScope:!!(r.scope||r.what),elBg:el.bg,elFg:el.fg,elLabel:el.label,stBg:st.bg,stFg:st.fg,stLabel:r.status||'—',reason:r.eligibility_reason||'',hasReason:!!r.eligibility_reason,facts,link:r.link||'',hasLink:!!r.link,
+      statusVal:r.status||'',statusOpts:this.K.rfpStatuses.map(x=>({v:x,l:x})),onStatus:e=>{ const v=e.target.value,p={status:v}; if(v==='Submitted'){ p.submitted=true; if(!r.submitted_date) p.submitted_date=this.today(); } this._setRfp(r.id,p); },
+      eligVal,eligOpts:[{v:'review',l:'To review'},{v:'yes',l:'Eligible'},{v:'no',l:'Not eligible'}],onElig:e=>{ const v=e.target.value; this._setRfp(r.id,{eligible:v==='yes'?true:v==='no'?false:null}); },
+      note:draft,onNote:e=>this.setState({bxNote:e.target.value,bxNoteId:r.id}),noteDirty:(s.bxNote!==undefined&&s.bxNoteId===r.id&&s.bxNote!==(r.notes||'')),
+      saveNote:()=>{ const txt=(s.bxNote!==undefined&&s.bxNoteId===r.id)?s.bxNote:(r.notes||''); this._setRfp(r.id,{notes:txt}); this.setState({bxNote:undefined,bxNoteId:null}); this.say('Note saved'); }}}; }
   field(fk,k,label,type,o){ o=o||{}; const s=this.state,val=s[fk][k]===undefined?'':s[fk][k],bad=s.showErr&&o.req&&!String(val).trim();
     return {label:label+(o.req?' *':''),type,value:val,isSel:type==='select',isTa:type==='textarea',isIn:type!=='select'&&type!=='textarea',opts:o.opts||[],ph:o.ph||'',bc:bad?'#DC2626':'#E5E2EF',rows:o.rows||3,dis:!!o.dis,gc:'span '+(o.span||3),onChange:e=>{const v=e.target.value;this.setState(st=>({[fk]:Object.assign({},st[fk],{[k]:v})}));}}; }
   openModal(type,meta,form){ this.setState({modal:Object.assign({type},meta||{}),form:form||this.formDefaults(type,meta||{}),showErr:false}); }
@@ -1244,7 +1388,7 @@ class Component extends DCLogic {
   vModal(){ const md=this.state.modal; if(!md||!this.modalDef) return {modal:null}; return {modal:this.modalDef(md)}; }
 
   renderVals(){ const s=this.state,m=this.me(),o=this.vShell(); if(!m) return o;
-    const f={dashboard:'vDash',leads:'vLeads',lead:'vLead',pipeline:'vPipe',business:'vBiz',activities:'vAct',reports:'vRep',meetings:'vMeet',team:'vTeam',analytics:'vAna',settings:'vSet'}[s.view];
+    const f={dashboard:'vDash',leads:'vLeads',lead:'vLead',pipeline:'vPipe',business:'vBiz',activities:'vAct',reports:'vRep',meetings:'vMeet',team:'vTeam',analytics:'vAna',settings:'vSet',bids:'vBids',submitted:'vSub',bid:'vBid'}[s.view];
     if(f&&this[f]) Object.assign(o,this[f]());
     Object.assign(o,this.vModal()); o.toast=s.toast; return o; }
   /* ---------- mutations ---------- */
