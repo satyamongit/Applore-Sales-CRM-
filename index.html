@@ -439,6 +439,7 @@
               <span style="display:inline-block;padding:4px 12px;border-radius:999px;background:{{ bx.stBg }};color:{{ bx.stFg }};font-size:12.5px;font-weight:600">{{ bx.stLabel }}</span>
             </div>
           </div>
+          <sc-if value="{{ bx.hasBlocker }}"><div style="background:#FEF2F2;border:1px solid #FECACA;border-radius:12px;padding:12px 16px;color:#991B1B;font-size:13.5px;line-height:1.5"><b>Blocker — why this bid was not submitted:</b> {{ bx.blockerText }}</div></sc-if>
           <sc-if value="{{ bx.hasReason }}"><div style="background:#FFF7ED;border:1px solid #FED7AA;border-radius:12px;padding:12px 16px;color:#9A3412;font-size:13.5px;line-height:1.5">Eligibility note — {{ bx.reason }}</div></sc-if>
           <div style="display:flex;gap:16px;flex-wrap:wrap;align-items:flex-start">
             <div style="flex:1 1 440px;min-width:0;display:flex;flex-direction:column;gap:16px">
@@ -454,6 +455,12 @@
                 <div style="font-weight:700;font-size:15px">Update</div>
                 <label style="display:flex;flex-direction:column;gap:5px"><span style="font-size:12px;font-weight:600;color:#475467">Status</span><sc-raw-select value="{{ bx.statusVal }}" sc-camel-on-change="{{ bx.onStatus }}" style="height:38px;border:1px solid #E5E2EF;border-radius:10px;padding:0 8px;font-size:13.5px;background:#fff;width:100%"><sc-for list="{{ bx.statusOpts }}" as="o"><option value="{{ o.v }}">{{ o.l }}</option></sc-for></sc-raw-select></label>
                 <label style="display:flex;flex-direction:column;gap:5px"><span style="font-size:12px;font-weight:600;color:#475467">Eligibility</span><sc-raw-select value="{{ bx.eligVal }}" sc-camel-on-change="{{ bx.onElig }}" style="height:38px;border:1px solid #E5E2EF;border-radius:10px;padding:0 8px;font-size:13.5px;background:#fff;width:100%"><sc-for list="{{ bx.eligOpts }}" as="o"><option value="{{ o.v }}">{{ o.l }}</option></sc-for></sc-raw-select></label>
+              </div>
+              <div style="background:#fff;border:1px solid #ECE9F4;border-radius:14px;padding:18px 20px;display:flex;flex-direction:column;gap:10px">
+                <div style="display:flex;justify-content:space-between;align-items:center"><div style="font-weight:700;font-size:15px">Blocker / why not submitted</div><sc-if value="{{ bx.blockerDirty }}"><span style="font-size:11.5px;color:#B45309;font-weight:600">Unsaved</span></sc-if></div>
+                <sc-raw-select value="{{ bx.blockerVal }}" sc-camel-on-change="{{ bx.onBlocker }}" style="height:38px;border:1px solid #E5E2EF;border-radius:10px;padding:0 8px;font-size:13.5px;background:#fff;width:100%"><sc-for list="{{ bx.blockerOpts }}" as="o"><option value="{{ o.v }}">{{ o.l }}</option></sc-for></sc-raw-select>
+                <textarea rows="3" value="{{ bx.blockerNote }}" sc-camel-on-change="{{ bx.onBlockerNote }}" placeholder="What exactly blocked it? e.g. needs 3 years of similar work we do not have…" style="border:1px solid #E5E2EF;border-radius:10px;padding:9px 11px;font-size:13.5px;outline:none;resize:vertical;width:100%" style-focus="border-color:#6C3FEB;box-shadow:0 0 0 3px #EFEAFF"></textarea>
+                <button sc-camel-on-click="{{ bx.saveBlocker }}" style="height:36px;padding:0 16px;border:none;border-radius:9px;background:#6C3FEB;color:#fff;font-size:13px;font-weight:600;cursor:pointer;align-self:flex-start" style-hover="background:#5A2FD4">Save blocker</button>
               </div>
               <div style="background:#fff;border:1px solid #ECE9F4;border-radius:14px;padding:18px 20px">
                 <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px"><div style="font-weight:700;font-size:15px">Notes</div><sc-if value="{{ bx.noteDirty }}"><span style="font-size:11.5px;color:#B45309;font-weight:600">Unsaved</span></sc-if></div>
@@ -869,6 +876,7 @@ class Component extends DCLogic {
     pal:['#7C4DFF','#A78BFA','#6AA9FF','#22C3D6','#A5A3B8','#D8D6E4'],
     nav:[['bids','All Bids','asl'],['submitted','Submitted','asl']],
     rfpStatuses:['Discovered','Submitted','Not Bid','Won','Lost','On Hold'],
+    rfpBlockers:['','Not eligible (criteria not met)','Missed the deadline','Needed local / registered entity','EMD or bank guarantee','Needed partner or consortium','Scope / technology mismatch','Pricing or budget','Missing documents or certificates','Buyer unresponsive','Other'],
     bizGoal:12600000, bizLabel:'Nov 2026 – Mar 2027',
     bizMonths:['2026-04','2026-05','2026-06','2026-07','2026-08','2026-09','2026-10','2026-11','2026-12','2027-01','2027-02','2027-03'],
     bizTargetMonths:['2026-11','2026-12','2027-01','2027-02','2027-03']
@@ -1345,7 +1353,7 @@ class Component extends DCLogic {
   _fmtDate(v){ if(!v) return ''; const s=String(v),m=s.match(/^(\d{4})-(\d{2})-(\d{2})/); if(m){ const mo=this.K.mon[parseInt(m[2],10)-1]||m[2]; return parseInt(m[3],10)+' '+mo+' '+m[1]; } return s; }
   _rfpSortKey(r){ const t=Date.parse(r.updated_at||r.date||r.due_date||''); return isNaN(t)?0:t; }
   _rfpRow(r){ const el=this._elig(r.eligible),st=this._rfpBadge(r.status),pr=(r.portal||'')+(r.reference?(' · '+r.reference):'');
-    return {open:()=>this.go('bid',r.id),title:r.title||'(untitled bid)',buyer:r.buyer||'—',portal:pr||'—',value:r.value||'—',due:this._fmtDate(r.due_date)||'—',elBg:el.bg,elFg:el.fg,elLabel:el.label,stBg:st.bg,stFg:st.fg,stLabel:r.status||'—'}; }
+    return {open:()=>this.go('bid',r.id),title:r.title||'(untitled bid)',buyer:(r.buyer||'—')+(r.blocker?'  ⚠ Blocker: '+r.blocker:''),portal:pr||'—',value:r.value||'—',due:this._fmtDate(r.due_date)||'—',elBg:el.bg,elFg:el.fg,elLabel:el.label,stBg:st.bg,stFg:st.fg,stLabel:r.status||'—'}; }
   _setRfp(id,patch){ this.mut(d=>{ d.rfps=(d.rfps||[]).map(x=>x.id===id?Object.assign({},x,patch,{updated_at:new Date().toISOString()}):x); }); }
   vBids(){ const s=this.state,all=(s.data.rfps||[]),q=(s.bq||'').trim().toLowerCase(),fst=s.bStatus||'',fel=s.bElig||'';
     let L=all.filter(r=>{ if(q){ const h=((r.title||'')+' '+(r.buyer||'')+' '+(r.reference||'')+' '+(r.portal||'')+' '+(r.vertical||'')).toLowerCase(); if(h.indexOf(q)<0) return false; } if(fst&&(r.status||'')!==fst) return false; if(fel==='yes'&&r.eligible!==true) return false; if(fel==='no'&&r.eligible!==false) return false; if(fel==='review'&&(r.eligible===true||r.eligible===false)) return false; return true; });
@@ -1358,15 +1366,21 @@ class Component extends DCLogic {
     L=L.slice().sort((a,b)=>((Date.parse(b.submitted_date||b.date||'')||0)-(Date.parse(a.submitted_date||a.date||'')||0)));
     const total=all.filter(r=>r.submitted||r.status==='Submitted').length,won=all.filter(r=>r.status==='Won').length,lost=all.filter(r=>r.status==='Lost').length,pend=all.filter(r=>(r.submitted||r.status==='Submitted')&&r.status!=='Won'&&r.status!=='Lost').length;
     const tiles=[{label:'Submitted',value:String(total),color:'#5A2FD4'},{label:'Awaiting result',value:String(pend),color:'#92400E'},{label:'Won',value:String(won),color:'#15803D'},{label:'Lost',value:String(lost),color:'#DC2626'}];
-    return {su:{tiles,q:s.subq||'',onQ:e=>this.setState({subq:e.target.value}),rows:L.map(r=>{ const st=this._rfpBadge(r.status); return {open:()=>this.go('bid',r.id),title:r.title||'(untitled bid)',buyer:r.buyer||'—',value:r.value||'—',when:this._fmtDate(r.submitted_date||r.date)||'—',stBg:st.bg,stFg:st.fg,stLabel:r.status||'Submitted'}; }),empty:!L.length,count:L.length+' submitted'}}; }
+    return {su:{tiles,q:s.subq||'',onQ:e=>this.setState({subq:e.target.value}),rows:L.map(r=>{ const st=this._rfpBadge(r.status); return {open:()=>this.go('bid',r.id),title:r.title||'(untitled bid)',buyer:(r.buyer||'—')+(r.blocker?'  ⚠ Blocker: '+r.blocker:''),value:r.value||'—',when:this._fmtDate(r.submitted_date||r.date)||'—',stBg:st.bg,stFg:st.fg,stLabel:r.status||'Submitted'}; }),empty:!L.length,count:L.length+' submitted'}}; }
   vBid(){ const s=this.state,r=(s.data.rfps||[]).find(x=>x.id===s.leadId),back=()=>this.go('bids'); if(!r) return {bx:null,bxMissing:true,bxBack:back};
     const el=this._elig(r.eligible),st=this._rfpBadge(r.status);
     const facts=[['Buyer / authority',r.buyer||''],['Portal',r.portal||''],['Reference / Bid ID',r.reference||''],['Vertical',r.vertical||''],['Estimated value',r.value||''],['EMD',r.emd||''],['Published / received',this._fmtDate(r.date)],['Due date',this._fmtDate(r.due_date)],['Submitted on',this._fmtDate(r.submitted_date)]].filter(x=>x[1]).map(x=>({k:x[0],v:x[1]}));
     const draft=(s.bxNote!==undefined&&s.bxNoteId===r.id)?s.bxNote:(r.notes||'');
     const eligVal=r.eligible===true?'yes':r.eligible===false?'no':'review';
+    const blDraft=(s.bxBl!==undefined&&s.bxBlId===r.id)?s.bxBl:{b:r.blocker||'',n:r.blocker_note||''};
+    const blDirty=(s.bxBl!==undefined&&s.bxBlId===r.id&&(s.bxBl.b!==(r.blocker||'')||s.bxBl.n!==(r.blocker_note||'')));
+    const setBl=(patch)=>this.setState({bxBl:Object.assign({},blDraft,patch),bxBlId:r.id});
     return {bxMissing:false,bxBack:back,bx:{back,title:r.title||'(untitled bid)',scope:r.scope||r.what||'',hasScope:!!(r.scope||r.what),elBg:el.bg,elFg:el.fg,elLabel:el.label,stBg:st.bg,stFg:st.fg,stLabel:r.status||'—',reason:r.eligibility_reason||'',hasReason:!!r.eligibility_reason,facts,link:r.link||'',hasLink:!!r.link,
       statusVal:r.status||'',statusOpts:this.K.rfpStatuses.map(x=>({v:x,l:x})),onStatus:e=>{ const v=e.target.value,p={status:v}; if(v==='Submitted'){ p.submitted=true; if(!r.submitted_date) p.submitted_date=this.today(); } this._setRfp(r.id,p); },
       eligVal,eligOpts:[{v:'review',l:'To review'},{v:'yes',l:'Eligible'},{v:'no',l:'Not eligible'}],onElig:e=>{ const v=e.target.value; this._setRfp(r.id,{eligible:v==='yes'?true:v==='no'?false:null}); },
+      blockerVal:blDraft.b,blockerOpts:this.K.rfpBlockers.map(x=>({v:x,l:x||'— No blocker —'})),onBlocker:e=>setBl({b:e.target.value}),blockerNote:blDraft.n,onBlockerNote:e=>setBl({n:e.target.value}),blockerDirty:blDirty,
+      hasBlocker:!!r.blocker,blockerText:(r.blocker||'')+(r.blocker_note?' — '+r.blocker_note:''),
+      saveBlocker:()=>{ this._setRfp(r.id,{blocker:blDraft.b,blocker_note:blDraft.n}); this.setState({bxBl:undefined,bxBlId:null}); this.say('Blocker saved'); },
       note:draft,onNote:e=>this.setState({bxNote:e.target.value,bxNoteId:r.id}),noteDirty:(s.bxNote!==undefined&&s.bxNoteId===r.id&&s.bxNote!==(r.notes||'')),
       saveNote:()=>{ const txt=(s.bxNote!==undefined&&s.bxNoteId===r.id)?s.bxNote:(r.notes||''); this._setRfp(r.id,{notes:txt}); this.setState({bxNote:undefined,bxNoteId:null}); this.say('Note saved'); }}}; }
   field(fk,k,label,type,o){ o=o||{}; const s=this.state,val=s[fk][k]===undefined?'':s[fk][k],bad=s.showErr&&o.req&&!String(val).trim();
